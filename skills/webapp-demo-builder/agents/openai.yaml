@@ -1,0 +1,4 @@
+interface:
+  display_name: "Demo Webapp Builder"
+  short_description: "Build Java Python shadcn web apps from the demo"
+  default_prompt: "Use $webapp-demo-builder to build a new web app from the demo-webapp pattern."

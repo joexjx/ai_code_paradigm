@@ -11,6 +11,8 @@
 | smoke | deployed package is usable | login, health, core workflow |
 | regression | old features still work | scenario checklist |
 
+For demo-derived Java + Python + shadcn apps, use [demo-webapp-guide.md](demo-webapp-guide.md) as the baseline smoke path: backend health, Liquibase-backed API, Python bridge call through Java, frontend build, and browser verification of the feature route.
+
 ## Evidence Format
 
 Every test result should record:
@@ -52,6 +54,32 @@ For the first template version, require:
 - manual or browser verification for core flows
 
 Add component/e2e tests only when the application has stable workflows.
+
+## Demo-Derived Verification
+
+Use commands like these after adapting `demo-webapp/`:
+
+```powershell
+cd backend
+mvn test
+```
+
+```powershell
+Invoke-RestMethod http://localhost:<backend-port>/api/health
+Invoke-RestMethod http://localhost:<backend-port>/api/<feature>
+```
+
+```powershell
+cd frontend
+npm run build
+```
+
+Browser smoke:
+
+- open the shadcn feature route
+- create or update one record
+- refresh the list
+- confirm data persisted through MySQL and, if used, Python output came through the Java bridge
 
 ## Operations Checklist
 

@@ -17,6 +17,7 @@ templates/            Project document, agent workspace, and code skeleton templ
 skills/               Codex Skill source folders
 claude/               CLAUDE.md and role prompt templates
 scripts/              Local install and validation helpers
+demo-webapp/          Runnable Java + Python + shadcn reference app
 ```
 
 ## First Use
@@ -35,6 +36,14 @@ scripts/              Local install and validation helpers
 ```powershell
 .\scripts\validate-assets.ps1
 ```
+
+## Demo-Guided Development
+
+For fastest startup on similar Web apps, use [demo-webapp/](demo-webapp/) as the runnable reference implementation.
+
+- Read [docs/demo-webapp-guide.md](docs/demo-webapp-guide.md) for ports, database, Liquibase, Java APIs, Python bridge, frontend structure, and verification flow.
+- Read [docs/agent-webapp-quickstart.md](docs/agent-webapp-quickstart.md) for the Agent playbook to adapt the demo into a new app.
+- Use the `webapp-demo-builder` Skill when asking Codex to build from the demo-derived Java + Python + shadcn pattern.
 
 ## Core Principle
 

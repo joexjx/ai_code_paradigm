@@ -7,6 +7,7 @@
 - Keep generated code and hand-written code clearly separated.
 - Store secrets in external config or environment variables; never commit real passwords.
 - Add comments only when they explain non-obvious behavior.
+- For Java + Python + shadcn apps, treat [demo-webapp-guide.md](demo-webapp-guide.md) as the reference implementation before inventing new structure.
 
 ## Java Backend
 
@@ -38,6 +39,7 @@ Rules:
 - Use `#{}` in MyBatis SQL. Use `${}` only for whitelisted identifiers.
 - Add a new Liquibase changeset for every schema change.
 - Keep old changesets immutable.
+- Keep `server.servlet.context-path=/api` for demo-derived apps unless the project has a documented reason to differ.
 
 ### Java To Python Bridge
 
@@ -101,6 +103,7 @@ Rules:
 - Choose exactly one upstream template version per project: `vite-version` or `nextjs-version`.
 - Start from the nearest existing template area: dashboard, users, tasks, settings, auth, landing, or errors.
 - Keep typed API clients aligned with `api-spec.md`.
+- For demo-derived apps, follow the `/notes` vertical slice in [demo-webapp-guide.md](demo-webapp-guide.md): typed API client, route under `src/app/<feature>/`, route registration, and sidebar entry.
 - Use TanStack Table for complex admin lists.
 - Use React Hook Form and Zod for validated create/edit/search forms.
 - Preserve the template theme, layout, sidebar, dark/light mode, and responsive behavior.

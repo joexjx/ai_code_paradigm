@@ -2,6 +2,8 @@
 
 ## Six Phases
 
+When the requested system matches the standard Java + Python + shadcn Web app shape, use [demo-webapp-guide.md](demo-webapp-guide.md) as the reference implementation and [agent-webapp-quickstart.md](agent-webapp-quickstart.md) as the Agent execution playbook.
+
 ### 1. Requirement Intake
 
 Convert raw ideas into a bounded requirement document before implementation.
@@ -55,9 +57,10 @@ Recommended slice order:
 
 1. schema and config
 2. backend entities, mapper/repository, service, controller
-3. frontend API wrapper and pages
-4. async/task execution
-5. integration fixes
+3. optional Java-to-Python capability through the persistent bridge
+4. frontend API wrapper and pages
+5. async/task execution
+6. integration fixes
 
 Each slice should have a focused test or build command and a commit.
 
@@ -97,3 +100,4 @@ Required outputs:
 - Split multi-agent work by file ownership and integration gates.
 - Record test results as evidence, not as a vague status.
 - Treat deployment scripts and config precedence as first-class architecture.
+- Keep a runnable demo-derived vertical slice available so future Agents can copy, adapt, and verify the pattern quickly.
