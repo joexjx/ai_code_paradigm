@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shadcn Design"
+  short_description: "Design shadcn prototypes"
+  default_prompt: "Use this skill to design a shadcn-dashboard-landing-template prototype and implementation handoff."

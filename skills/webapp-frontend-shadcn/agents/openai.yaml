@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shadcn Frontend"
+  short_description: "Build shadcn dashboard UI modules"
+  default_prompt: "Use this skill to implement React TypeScript frontend features with shadcn-dashboard-landing-template."

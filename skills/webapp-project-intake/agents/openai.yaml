@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Intake"
+  short_description: "Scope Web app requirements"
+  default_prompt: "Use this skill to turn a rough Web backend idea into scoped requirements, workflows, roles, and acceptance criteria."

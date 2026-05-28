@@ -1,0 +1,20 @@
+# Build output
+target/
+dist/
+build/
+.vite/
+
+# Node
+node_modules/
+package-lock.json
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# IDE and local files
+.idea/
+.vscode/
+*.log

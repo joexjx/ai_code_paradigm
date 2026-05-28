@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.app.mapper.DemoNoteMapper">
+    <select id="findRecent" resultType="com.example.app.entity.DemoNote">
+        SELECT id, title, content, summary, tone, word_count, char_count, score, keywords_json, created_at
+        FROM demo_note
+        ORDER BY id DESC
+        LIMIT #{limit}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO demo_note (
+            title, content, summary, tone, word_count, char_count, score, keywords_json
+        ) VALUES (
+            #{title}, #{content}, #{summary}, #{tone}, #{wordCount}, #{charCount}, #{score}, #{keywordsJson}
+        )
+    </insert>
+</mapper>

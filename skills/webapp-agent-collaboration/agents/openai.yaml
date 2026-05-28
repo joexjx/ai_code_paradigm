@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Collaboration"
+  short_description: "Plan multi-agent ownership, gates, worklogs, and sync rules"
+  default_prompt: "Use this skill to split a web backend project across AI agents with clear ownership and integration gates."

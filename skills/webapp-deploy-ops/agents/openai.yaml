@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deploy Ops"
+  short_description: "Package, deploy, operate, and troubleshoot web backend systems"
+  default_prompt: "Use this skill for deployment, configuration, logging, rollback, and operations planning."

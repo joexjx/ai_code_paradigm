@@ -1,0 +1,183 @@
+"use client"
+
+import { useEffect, useMemo, useState } from "react"
+import { BrainCircuit, Loader2, Plus, RefreshCw } from "lucide-react"
+import { BaseLayout } from "@/components/layouts/base-layout"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Textarea } from "@/components/ui/textarea"
+import { createNote, getNotes, type DemoNote } from "@/lib/notes-api"
+
+export default function NotesPage() {
+  const [notes, setNotes] = useState<DemoNote[]>([])
+  const [title, setTitle] = useState("AI agent delivery note")
+  const [content, setContent] = useState("The Java Spring backend calls a persistent Python process. The result is fast, clean, and useful for AI-assisted web apps.")
+  const [loading, setLoading] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState("")
+
+  const latest = notes[0]
+  const totals = useMemo(() => {
+    return notes.reduce(
+      (acc, note) => {
+        acc.words += note.wordCount || 0
+        acc.characters += note.charCount || 0
+        return acc
+      },
+      { words: 0, characters: 0 }
+    )
+  }, [notes])
+
+  const fetchNotes = async () => {
+    setLoading(true)
+    setError("")
+    try {
+      setNotes(await getNotes())
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load notes")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const submit = async () => {
+    setSubmitting(true)
+    setError("")
+    try {
+      const note = await createNote({ title, content })
+      setNotes((current) => [note, ...current])
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to analyze note")
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchNotes()
+  }, [])
+
+  return (
+    <BaseLayout
+      title="Java + Python Analyzer"
+      description="Spring Boot stores notes in MySQL, Liquibase creates the schema, and Java reuses a persistent Python process for analysis."
+    >
+      <div className="grid gap-4 px-4 lg:grid-cols-[420px_1fr] lg:px-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <BrainCircuit className="size-5" />
+              New analysis
+            </CardTitle>
+            <CardDescription>
+              Submit text to the Java API. The backend forwards it to Python and stores the result.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="title">Title</Label>
+              <Input id="title" value={title} onChange={(event) => setTitle(event.target.value)} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="content">Content</Label>
+              <Textarea
+                id="content"
+                className="min-h-40"
+                value={content}
+                onChange={(event) => setContent(event.target.value)}
+              />
+            </div>
+            {error && (
+              <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                {error}
+              </div>
+            )}
+            <Button className="w-full" disabled={submitting || !title || !content} onClick={submit}>
+              {submitting ? <Loader2 className="mr-2 size-4 animate-spin" /> : <Plus className="mr-2 size-4" />}
+              Analyze and save
+            </Button>
+          </CardContent>
+        </Card>
+
+        <div className="space-y-4">
+          <div className="grid gap-4 md:grid-cols-3">
+            <Card>
+              <CardHeader className="pb-2">
+                <CardDescription>Saved notes</CardDescription>
+                <CardTitle>{notes.length}</CardTitle>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardDescription>Total words</CardDescription>
+                <CardTitle>{totals.words}</CardTitle>
+              </CardHeader>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2">
+                <CardDescription>Latest tone</CardDescription>
+                <CardTitle className="capitalize">{latest?.tone || "-"}</CardTitle>
+              </CardHeader>
+            </Card>
+          </div>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between gap-3">
+              <div>
+                <CardTitle>Recent analyses</CardTitle>
+                <CardDescription>Results persisted by MySQL and generated by the Python bridge.</CardDescription>
+              </div>
+              <Button variant="outline" size="sm" onClick={fetchNotes} disabled={loading}>
+                {loading ? <Loader2 className="mr-2 size-4 animate-spin" /> : <RefreshCw className="mr-2 size-4" />}
+                Refresh
+              </Button>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Title</TableHead>
+                    <TableHead>Tone</TableHead>
+                    <TableHead>Words</TableHead>
+                    <TableHead>Keywords</TableHead>
+                    <TableHead>Summary</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {notes.map((note) => (
+                    <TableRow key={note.id}>
+                      <TableCell className="font-medium">{note.title}</TableCell>
+                      <TableCell>
+                        <Badge variant={note.tone === "negative" ? "destructive" : "secondary"}>{note.tone}</Badge>
+                      </TableCell>
+                      <TableCell>{note.wordCount}</TableCell>
+                      <TableCell>
+                        <div className="flex flex-wrap gap-1">
+                          {note.keywords.map((keyword) => (
+                            <Badge key={keyword} variant="outline">{keyword}</Badge>
+                          ))}
+                        </div>
+                      </TableCell>
+                      <TableCell className="max-w-md text-muted-foreground">{note.summary}</TableCell>
+                    </TableRow>
+                  ))}
+                  {!notes.length && !loading && (
+                    <TableRow>
+                      <TableCell colSpan={5} className="h-24 text-center text-muted-foreground">
+                        No notes yet. Submit the sample text to create the first analysis.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </BaseLayout>
+  )
+}

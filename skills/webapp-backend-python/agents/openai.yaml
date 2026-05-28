@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Backend"
+  short_description: "Build FastAPI service modules and tests"
+  default_prompt: "Use this skill to implement or review Python FastAPI backend services."

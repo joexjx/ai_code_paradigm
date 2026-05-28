@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java Backend"
+  short_description: "Build Spring Boot, MyBatis, Liquibase backend modules"
+  default_prompt: "Use this skill to implement or review Java Spring Boot backend modules for web admin systems."

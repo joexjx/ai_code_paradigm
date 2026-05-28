@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Integration"
+  short_description: "Plan and execute unit, integration, and regression verification"
+  default_prompt: "Use this skill to design and run verification for web backend projects."

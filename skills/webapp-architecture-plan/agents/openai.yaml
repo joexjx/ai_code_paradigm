@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture Plan"
+  short_description: "Plan Web app architecture"
+  default_prompt: "Use this skill to design modules, API contracts, database strategy, risks, and implementation gates."
